@@ -1,0 +1,77 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap");
+
+* { box-sizing: border-box; }
+
+html {
+  /* Zoom via root font-size — scales all rem-based elements */
+  font-size: 162.5%; /* ~26px base = ~1.6x zoom to fill viewport */
+  background: #060a10;
+  color: #e2e8f0;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Outfit", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  background: #060a10;
+  min-height: 100vh;
+}
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(74, 222, 128, 0.12); border-radius: 2px; }
+
+@keyframes pulse-dot {
+  0% { transform: scale(1); opacity: .8; }
+  100% { transform: scale(2.8); opacity: 0; }
+}
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes count-glow {
+  0% { text-shadow: 0 0 24px rgba(74,222,128,.6); }
+  100% { text-shadow: 0 0 0 rgba(74,222,128,0); }
+}
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+@keyframes toast-slide-in {
+  from { opacity: 0; transform: translateY(-12px) scale(.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes toast-slide-out {
+  from { opacity: 1; transform: translateY(0) scale(1); }
+  to { opacity: 0; transform: translateY(-8px) scale(.96); }
+}
+@keyframes ring-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(74,222,128,.35); }
+  100% { box-shadow: 0 0 0 14px rgba(74,222,128,0); }
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.animate-fade-in { animation: fade-in .45s ease-out both; }
+.animate-spin { animation: spin .8s linear infinite; }
+
+.shimmer-block {
+  background: linear-gradient(90deg, rgba(255,255,255,.02) 25%, rgba(255,255,255,.06) 50%, rgba(255,255,255,.02) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 6px;
+}
+
+/* Charts: side-by-side on desktop, stacked on mobile */
+.chart-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+@media (max-width: 600px) {
+  .chart-grid { grid-template-columns: 1fr; }
+}
